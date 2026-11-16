@@ -1,0 +1,21 @@
+{
+  "name": "my-dogs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@firebase/data-connect": "^0.7.4",
+    "firebase": "^12.19.0",
+    "vue": "^3.5.44",
+    "vuefire": "^3.2.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "vite": "^8.3.6"
+  }
+}
