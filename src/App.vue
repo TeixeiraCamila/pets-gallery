@@ -6,7 +6,6 @@ import AuthView from './components/AuthView.vue';
 import { logout } from './services/authService';
 
 const user = ref(null);
-console.log("🚀 ~ user:", user)
 const unsubscribe = onAuthStateChanged(auth, (u) => {
   user.value = u;
 });

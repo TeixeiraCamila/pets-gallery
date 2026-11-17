@@ -185,5 +185,6 @@ After implementation:
 - Keep the user interface consistent.
 - Prefer minimal and well-justified changes.
 - Do not assume requirements that have not been defined.
+- Never commit without asking for permission from the user.
 
 **The objective is to evolve My Dogs without compromising its existing architecture, functionality or simplicity.**

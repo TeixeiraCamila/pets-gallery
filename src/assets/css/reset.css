@@ -1,0 +1,166 @@
+
+/* ========================================
+   Global reset
+======================================== */
+
+/* Box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Margin, padding and border */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+/* Root height */
+html,
+body,
+#app {
+  height: 100%;
+}
+
+/* Body */
+body {
+  line-height: 1.5;
+  font-family: var(--ds-font-primary, Arial, sans-serif);
+  font-weight: var(--ds-font-regular, 400);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 100%;
+  font-weight: inherit;
+}
+
+/* Lists */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Media */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ========================================
+   Form elements
+======================================== */
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+/* Input reset */
+input {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  background-color: transparent;
+  background-image: none;
+  font: inherit;
+  color: inherit;
+}
+
+/* Placeholder */
+input::placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+
+/* Number input controls */
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* ========================================
+   Autofill - Firefox and Chromium
+======================================== */
+
+/* Firefox */
+input:autofill,
+input:-moz-autofill {
+  filter: none;
+  box-shadow: 0 0 0 1000px var(--ds-color-background, #fff) inset !important;
+  -moz-text-fill-color: var(--ds-color-text, inherit);
+}
+
+/* Chromium */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--ds-color-text, inherit);
+  caret-color: currentColor;
+  box-shadow: 0 0 0 1000px var(--ds-color-background, #fff) inset !important;
+  transition: background-color 999999s ease-out;
+}
+
+/* ========================================
+   Buttons
+======================================== */
+
+button,
+[type='button'],
+[type='reset'],
+[type='submit'] {
+  appearance: button;
+  background-color: transparent;
+  background-image: none;
+}
+
+/* ========================================
+   Accessible focus
+======================================== */
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ds-primary, #0a0a0b);
+  outline-offset: 2px;
+}

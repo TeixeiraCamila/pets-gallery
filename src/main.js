@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import './assets/css/reset.css'
 import './style.css'
 
 import { VueFire, VueFireAuth } from 'vuefire';
