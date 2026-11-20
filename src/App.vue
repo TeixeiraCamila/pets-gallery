@@ -16,9 +16,31 @@ function closeUpload() {
 
 <template>
   <main class='gallery-screen'>
-    <h1>Minhas fotos</h1>
-    <button v-if='!showUpload' class='btn-primary' @click='showUpload = true'>Adicionar foto</button>
+    <div class='gallery--header'>
+      <h1>Minhas fotos</h1>
+      <button v-if='!showUpload' class='btn-primary' @click='showUpload = true'>
+        Adicionar foto
+      </button>
+    </div>
+
     <PhotoUpload v-if='showUpload' @success='closeUpload' />
     <Gallery ref='gallery' />
   </main>
 </template>
+
+<style scoped>
+.gallery--header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-bottom: var(--ds-spacing-md);
+}
+
+.gallery--header button {
+  position: absolute;
+  top: var(--ds-spacing-xs);
+  right: var(--ds-spacing-xs);
+}
+</style>
