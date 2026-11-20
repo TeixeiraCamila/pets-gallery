@@ -1,16 +1,17 @@
-import { createApp } from 'vue'
-import './assets/css/reset.css'
-import './style.css'
+// Ponto de entrada do app: ativa o VueFire e mostra a aplicação na tela.
+import { createApp } from 'vue';
+import './assets/css/reset.css';
+import './style.css';
 
 import { VueFire, VueFireAuth } from 'vuefire';
 import { firebaseApp } from './firebase.js';
-import App from './App.vue'
+import App from './App.vue';
 
-const app = createApp(App)
+const app = createApp(App);
 
-app.use(VueFire,{
+app.use(VueFire, {
   firebaseApp,
-  modules: [VueFireAuth]
-})
+  modules: [VueFireAuth],
+});
 
-app.mount('#app')
+app.mount('#app');

@@ -1,21 +1,18 @@
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
+// Inicializa o Firebase e deixa o login pronto para ações futuras, como editar fotos.
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDfe7xMEIDvNQoor5qjpAUA8mL8Ze6jo4I",
-  authDomain: "my-dog-ss.firebaseapp.com",
-  projectId: "my-dog-ss",
-  storageBucket: "my-dog-ss.firebasestorage.app",
-  messagingSenderId: "752896752558",
-  appId: "1:752896752558:web:8c74be1d89243b2d79a63f",
-  measurementId: "G-J6V7GT2J02",
+  apiKey: "AIzaSyDx_dOjaExGFnRDplCMa_JzSRiek4gaSAo",
+  authDomain: "my-pet-s.firebaseapp.com",
+  projectId: "my-pet-s",
+  storageBucket: "my-pet-s.firebasestorage.app",
+  messagingSenderId: "55638214395",
+  appId: "1:55638214395:web:73bad06c4c494079a3125e",
+  measurementId: "G-071MS4KNPW"
 };
 
-// 1. Inicialize o App primeiro
 export const firebaseApp = initializeApp(firebaseConfig);
 
-// 2. Inicialize os serviços passando a instância criada
-export const db = getFirestore(firebaseApp);
+// Disponível para operações futuras que exigem login (ex.: editar foto).
 export const auth = getAuth(firebaseApp);
-

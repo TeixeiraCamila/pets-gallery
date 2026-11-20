@@ -12,7 +12,18 @@ dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# Variáveis de ambiente
+.env
+
+# Dados locais do emulador do Data Connect
+dataconnect/.dataconnect/
+
+# Arquivos locais e logs da Firebase CLI
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Arquivos e pastas do editor
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -22,5 +33,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-docs
-/docs

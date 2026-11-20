@@ -1,15 +1,7 @@
-type User @table {
-  username: String!
-  email: String!
-  bio: String
-  profileImageUrl: String
-}
-
 type Photo @table {
+  id: UUID! @default(expr: "uuidV4()")
   imageUrl: String!
   title: String!
   description: String
-  createdAt: Timestamp!
-  owner: User!
+  createdAt: Timestamp! @default(expr: "request.time")
 }
-

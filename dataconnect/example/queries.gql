@@ -1,0 +1,10 @@
+# Criado para buscar as fotos e mostrar na galeria, sem exigir login.
+query ListPhotos @auth(level: PUBLIC, insecureReason: "Galeria pessoal: a listagem é pública e não exige login") {
+  photos {
+    id
+    imageUrl
+    title
+    description
+    createdAt
+  }
+}

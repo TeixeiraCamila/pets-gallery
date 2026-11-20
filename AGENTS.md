@@ -1,8 +1,8 @@
-# My Dogs — AI Agent Instructions
+# My Pets — AI Agent Instructions
 
 ## 1. Project Overview
 
-**My Dogs** is a personal photo gallery for storing, organizing and viewing dog photos.
+**My Pets** is a personal photo gallery for storing, organizing and viewing dog photos.
 
 The application uses Firebase as its backend infrastructure and Vue 3 as its frontend framework.
 
@@ -77,6 +77,13 @@ If the existing architecture differs from this proposal, prioritize the establis
 - Reuse existing utilities and components.
 - Remove unused imports and variables.
 - Preserve existing naming conventions.
+
+### Comments
+
+- Every new file must start with a short comment explaining why it was created and what it should do.
+- Every function and method must have a comment explaining its purpose and how it works.
+- Write comments in Brazilian Portuguese (pt-BR), with no more than 3 lines each.
+- Keep comments simple and direct; avoid overly technical language.
 
 ## 6. Styling Guidelines
 
@@ -187,4 +194,4 @@ After implementation:
 - Do not assume requirements that have not been defined.
 - Never commit without asking for permission from the user.
 
-**The objective is to evolve My Dogs without compromising its existing architecture, functionality or simplicity.**
+**The objective is to evolve My Pets without compromising its existing architecture, functionality or simplicity.**

@@ -1,30 +1,24 @@
+<!-- Criada para abrir o app já na galeria, com o botão de adicionar uma foto. -->
 <script setup>
-import { onUnmounted, ref } from 'vue';
-import { auth } from './firebase.js';
-import { onAuthStateChanged } from 'firebase/auth';
-import AuthView from './components/AuthView.vue';
-import { logout } from './services/authService';
+import { ref } from 'vue';
+import Gallery from './components/Gallery.vue';
+import PhotoUpload from './components/PhotoUpload.vue';
 
-const user = ref(null);
-const unsubscribe = onAuthStateChanged(auth, (u) => {
-  user.value = u;
-});
+const showUpload = ref(false);
+const gallery = ref(null);
 
-onUnmounted(() => {
-  unsubscribe();
-});
-
-async function handleLogout() {
-  await logout();
+// Fecha o formulário e recarrega a lista com a foto recém-cadastrada.
+function closeUpload() {
+  showUpload.value = false;
+  gallery.value?.loadPhotos();
 }
 </script>
 
 <template>
-  <AuthView v-if='!user' />
-
-  <main v-else class='authed'>
-    <h1>Olá!</h1>
-    <p>{{ user.email }}</p>
-    <button @click='handleLogout'>Sair</button>
+  <main class='gallery-screen'>
+    <h1>Minhas fotos</h1>
+    <button v-if='!showUpload' class='btn-primary' @click='showUpload = true'>Adicionar foto</button>
+    <PhotoUpload v-if='showUpload' @success='closeUpload' />
+    <Gallery ref='gallery' />
   </main>
 </template>

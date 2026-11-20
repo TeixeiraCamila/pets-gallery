@@ -1,0 +1,20 @@
+# Criado para gravar fotos: cria o registro (público) e exclui uma foto (exige login).
+mutation CreatePhoto(
+  $imageUrl: String!,
+  $title: String!,
+  $description: String,
+  $createdAt: Timestamp!
+) @auth(level: PUBLIC, insecureReason: "Upload público: o cadastro de fotos não exige login neste projeto") {
+  photo_insert(
+    data: {
+      imageUrl: $imageUrl
+      title: $title
+      description: $description
+      createdAt: $createdAt
+    }
+  )
+}
+
+mutation DeletePhoto($key: Photo_Key!) @auth(level: USER, insecureReason: "Excluir foto exige login; o vínculo por proprietário foi removido do modelo") {
+  photo_delete(key: $key)
+}
