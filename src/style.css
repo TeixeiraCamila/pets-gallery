@@ -82,7 +82,6 @@ body {
   font-family: var(--ds-font-primary);
   font-size: var(--ds-text-p1);
   font-weight: var(--ds-font-light);
-  line-height: 145%;
   color: var(--ds-primary);
   background-color: var(--ds-secondary);
 }
@@ -113,6 +112,7 @@ body {
   background: var(--ds-primary);
   color: var(--ds-secondary);
   cursor: pointer;
+  box-shadow: -2px 2px var(--ds-dark-700);
 }
 
 .btn-primary:hover {
@@ -143,15 +143,13 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: var(--ds-border-width) solid var(--ds-border-color);
-  border-radius: var(--ds-radius-md);
   background: var(--ds-secondary);
 }
 
 .photo-card-image {
   position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--ds-light-100);
+  aspect-ratio: 3 / 5;
+  background: var(--ds-secondary);
 }
 
 .photo-card-img {
@@ -171,35 +169,6 @@ body {
   font-size: var(--ds-text-p3);
   color: var(--ds-dark-500);
   text-align: center;
-}
-
-.photo-card-info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-spacing-xs);
-  padding: var(--ds-spacing-md);
-}
-
-.photo-card-title {
-  margin: 0;
-  font-size: var(--ds-text-h4);
-  font-weight: var(--ds-font-medium);
-  color: var(--ds-primary);
-  overflow-wrap: anywhere;
-}
-
-.photo-card-description {
-  margin: 0;
-  font-size: var(--ds-text-p2);
-  color: var(--ds-dark-500);
-  overflow-wrap: anywhere;
-}
-
-.photo-card-date {
-  margin: 0;
-  font-size: var(--ds-text-p3);
-  font-weight: var(--ds-font-light);
-  color: var(--ds-dark-400);
 }
 
 .gallery-status {

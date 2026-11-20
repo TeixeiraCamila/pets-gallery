@@ -1,6 +1,6 @@
-<!-- Criada para exibir uma foto cadastrada com seus dados e estados de carregamento. -->
+<!-- Criada para exibir a imagem de uma foto com estados de carregamento. -->
 <script setup>
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 
 const props = defineProps({
   photo: {
@@ -11,14 +11,6 @@ const props = defineProps({
 
 const imageLoaded = ref(false);
 const imageFailed = ref(false);
-
-// Deixa a data de criação legível para a pessoa que visita a galeria.
-const createdAtLabel = computed(() => {
-  if (!props.photo.createdAt) return '';
-  const date = new Date(props.photo.createdAt);
-  if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(date);
-});
 
 // Marca a imagem como carregada para esconder o aviso de espera.
 function onImageLoad() {
@@ -41,17 +33,36 @@ function onImageError() {
         :src='photo.imageUrl'
         :alt='photo.title'
         loading='lazy'
+        width='300'
+        height='500'
         @load='onImageLoad'
         @error='onImageError'
       />
       <span v-if='!imageLoaded && !imageFailed' class='photo-card-status'>Carregando imagem...</span>
       <span v-else-if='imageFailed' class='photo-card-status'>Imagem indisponível</span>
     </div>
-
-    <div class='photo-card-info'>
-      <h3 class='photo-card-title'>{{ photo.title }}</h3>
-      <p v-if='photo.description' class='photo-card-description'>{{ photo.description }}</p>
-      <p v-if='createdAtLabel' class='photo-card-date'>{{ createdAtLabel }}</p>
-    </div>
   </article>
 </template>
+
+<style scoped>
+.photo-card {
+  isolation: isolate;
+  padding: var(--ds-spacing-sm);
+  position: relative;
+  width: 180px;
+  margin: 0 auto;
+}
+
+.photo-card::after {
+  content: '';
+  position: absolute;
+  inset: -10px -10px -9px -8px;
+  background-image: radial-gradient(
+    circle at 9px 9px,
+    transparent 6px,
+    var(--ds-primary) 7px
+  );
+  background-size: 22px 22px;
+  z-index: -1;
+}
+</style>
