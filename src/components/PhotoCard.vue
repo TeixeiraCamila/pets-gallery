@@ -1,16 +1,19 @@
-<!-- Criada para exibir a imagem de uma foto com estados de carregamento. -->
+<!-- Criada para exibir a imagem de uma foto ou um card branco quando não há imagem. -->
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from "vue";
 
 const props = defineProps({
   photo: {
     type: Object,
-    required: true,
+    default: null,
   },
 });
 
 const imageLoaded = ref(false);
 const imageFailed = ref(false);
+
+// Informa se o card recebeu uma foto para exibir.
+const hasPhoto = computed(() => Boolean(props.photo?.imageUrl));
 
 // Marca a imagem como carregada para esconder o aviso de espera.
 function onImageLoad() {
@@ -25,44 +28,94 @@ function onImageError() {
 </script>
 
 <template>
-  <article class='photo-card'>
-    <div class='photo-card-image'>
-      <img
-        v-if='!imageFailed'
-        class='photo-card-img'
-        :src='photo.imageUrl'
-        :alt='photo.title'
-        loading='lazy'
-        width='300'
-        height='500'
-        @load='onImageLoad'
-        @error='onImageError'
-      />
-      <span v-if='!imageLoaded && !imageFailed' class='photo-card-status'>Carregando imagem...</span>
-      <span v-else-if='imageFailed' class='photo-card-status'>Imagem indisponível</span>
+  <article class="photo-card">
+    <div class="photo-card-image">
+      <template v-if="hasPhoto">
+        <img
+          v-if="!imageFailed"
+          class="photo-card-img"
+          :src="photo.imageUrl"
+          :alt="photo.title"
+          loading="lazy"
+          width="300"
+          height="500"
+          @load="onImageLoad"
+          @error="onImageError"
+        />
+        <span v-if="!imageLoaded && !imageFailed" class="photo-card-status"
+          >Carregando imagem...</span
+        >
+        <span v-else-if="imageFailed" class="photo-card-status"
+          >Imagem indisponível</span
+        >
+      </template>
+      <div v-else class="photo-card-placeholder" aria-hidden="true"></div>
     </div>
   </article>
 </template>
 
 <style scoped>
+/* Selo com borda picotada; o zoom no hover altera só a imagem. */
 .photo-card {
-  isolation: isolate;
-  padding: var(--ds-spacing-sm);
+  --stamp-hole: 4px;
+  --stamp-step: 12px;
+
   position: relative;
-  width: 180px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100px;
+  height: 140px;
+  padding: 6px;
+  background: var(--ds-light-100);
+  filter: drop-shadow(0 1px 1px rgb(10 10 11 / 12%));
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(circle at 0 50%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y,
+    radial-gradient(circle at 100% 50%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y;
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at 50% 0, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(circle at 50% 100%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(circle at 0 50%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y,
+    radial-gradient(circle at 100% 50%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y;
+  mask-composite: intersect;
 }
 
-.photo-card::after {
-  content: '';
+.photo-card-image {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ds-secondary);
+}
+
+.photo-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.photo-card:hover .photo-card-img {
+  transform: scale(1.06);
+}
+
+.photo-card-status {
   position: absolute;
-  inset: -10px -10px -9px -8px;
-  background-image: radial-gradient(
-    circle at 9px 9px,
-    transparent 6px,
-    var(--ds-primary) 7px
-  );
-  background-size: 22px 22px;
-  z-index: -1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-spacing-sm);
+  background: var(--ds-secondary);
+  color: var(--ds-dark-500);
+  font-size: var(--ds-text-p3);
+  text-align: center;
+}
+
+.photo-card-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--ds-secondary);
 }
 </style>

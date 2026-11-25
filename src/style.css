@@ -5,16 +5,16 @@
 
 /* Fontes — Gilroy (arquivos locais do projeto) */
 @font-face {
-  font-family: 'Gilroy';
-  src: url('./assets/fonts/gilroy/Gilroy-Light.otf') format('opentype');
+  font-family: "Gilroy";
+  src: url("./assets/fonts/gilroy/Gilroy-Light.otf") format("opentype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Gilroy';
-  src: url('./assets/fonts/gilroy/Gilroy-ExtraBold.otf') format('opentype');
+  font-family: "Gilroy";
+  src: url("./assets/fonts/gilroy/Gilroy-ExtraBold.otf") format("opentype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -22,8 +22,8 @@
 
 :root {
   /* Theme */
-  --ds-primary: #0a0a0b;
-  --ds-secondary: #ffffff;
+  --ds-primary: #fff;
+  --ds-secondary: #0a0a0b;
 
   /* Dark grayscale */
   --ds-dark-900: #0a0a0b;
@@ -42,7 +42,7 @@
   --ds-light-500: #b2b2b2;
 
   /* Font family & weights */
-  --ds-font-primary: 'Gilroy', Arial, sans-serif;
+  --ds-font-primary: "Gilroy", Arial, sans-serif;
   --ds-font-light: 300;
   --ds-font-regular: 400;
   --ds-font-medium: 500;
@@ -86,162 +86,7 @@ body {
   background-color: var(--ds-secondary);
 }
 
-/* ===== Galeria ===== */
-.gallery-screen {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--ds-spacing-md);
-  padding: var(--ds-spacing-lg);
-}
-
-.gallery-screen h1 {
-  font-size: var(--ds-text-h1);
-  font-weight: var(--ds-font-bold);
-  color: var(--ds-primary);
-}
-
-.btn-primary {
-  font: inherit;
-  font-size: var(--ds-text-p1);
-  font-weight: var(--ds-font-light);
-  padding: 12px 16px;
-  border: none;
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-primary);
-  color: var(--ds-secondary);
-  cursor: pointer;
-  box-shadow: -2px 2px var(--ds-dark-700);
-}
-
-.btn-primary:hover {
-  background: var(--ds-dark-700);
-}
-
-.btn-primary:disabled {
-  background: var(--ds-dark-400);
-  color: var(--ds-secondary);
-  cursor: not-allowed;
-}
-
-.gallery {
-  width: 100%;
-  max-width: 960px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-spacing-md);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--ds-spacing-md);
-}
-
-.photo-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--ds-secondary);
-}
-
-.photo-card-image {
-  position: relative;
-  aspect-ratio: 3 / 5;
-  background: var(--ds-secondary);
-}
-
-.photo-card-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.photo-card-status {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--ds-spacing-md);
-  font-size: var(--ds-text-p3);
-  color: var(--ds-dark-500);
-  text-align: center;
-}
-
-.gallery-status {
-  font-size: var(--ds-text-p2);
-  color: var(--ds-dark-600);
-  text-align: center;
-  padding: var(--ds-spacing-lg) 0;
-}
-
-/* ===== Envio de foto ===== */
-.photo-upload {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-spacing-md);
-  width: 100%;
-  max-width: 360px;
-  padding: var(--ds-spacing-lg);
-  border: var(--ds-border-width) solid var(--ds-border-color);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-secondary);
-}
-
-.photo-upload h2 {
-  margin: 0;
-  font-size: var(--ds-text-h2);
-  font-weight: var(--ds-font-bold);
-  color: var(--ds-primary);
-}
-
-.photo-upload input,
-.photo-upload textarea {
-  font: inherit;
-  font-size: var(--ds-text-p1);
-  padding: 12px 16px;
-  border: var(--ds-border-width) solid var(--ds-border-color);
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-secondary);
-  color: var(--ds-primary);
-}
-
-.photo-upload input:focus,
-.photo-upload textarea:focus {
-  border-color: var(--ds-primary);
-}
-
-.photo-upload button {
-  font: inherit;
-  font-size: var(--ds-text-p1);
-  font-weight: var(--ds-font-light);
-  padding: 8px 16px;
-  border: none;
-  border-radius: var(--ds-radius-md);
-  background: var(--ds-primary);
-  color: var(--ds-secondary);
-  cursor: pointer;
-}
-
-.photo-upload button:hover {
-  background: var(--ds-dark-700);
-}
-
-.photo-upload button:disabled {
-  background: var(--ds-dark-400);
-  color: var(--ds-secondary);
-  cursor: not-allowed;
-}
-
-.photo-upload p.success {
-  margin: 0;
-  color: #16a34a;
-  font-size: var(--ds-text-p2);
-}
-
+/* Estilo de erro usado por mais de um componente. */
 .error {
   color: #dc2626;
   font-size: var(--ds-text-p2);

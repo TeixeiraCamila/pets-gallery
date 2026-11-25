@@ -60,3 +60,68 @@ async function handleSubmit() {
     <button type='submit' :disabled='loading'>Cadastrar foto</button>
   </form>
 </template>
+
+<style scoped>
+.photo-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-md);
+  width: 100%;
+  max-width: 360px;
+  padding: var(--ds-spacing-lg);
+  border: var(--ds-border-width) solid var(--ds-border-color);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-secondary);
+}
+
+.photo-upload h2 {
+  margin: 0;
+  font-size: var(--ds-text-h2);
+  font-weight: var(--ds-font-bold);
+  color: var(--ds-primary);
+}
+
+.photo-upload input,
+.photo-upload textarea {
+  font: inherit;
+  font-size: var(--ds-text-p1);
+  padding: 12px 16px;
+  border: var(--ds-border-width) solid var(--ds-border-color);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-secondary);
+  color: var(--ds-primary);
+}
+
+.photo-upload input:focus,
+.photo-upload textarea:focus {
+  border-color: var(--ds-primary);
+}
+
+.photo-upload button {
+  font: inherit;
+  font-size: var(--ds-text-p1);
+  font-weight: var(--ds-font-light);
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-primary);
+  color: var(--ds-secondary);
+  cursor: pointer;
+}
+
+.photo-upload button:hover {
+  background: var(--ds-dark-700);
+}
+
+.photo-upload button:disabled {
+  background: var(--ds-dark-400);
+  color: var(--ds-secondary);
+  cursor: not-allowed;
+}
+
+.photo-upload p.success {
+  margin: 0;
+  color: #16a34a;
+  font-size: var(--ds-text-p2);
+}
+</style>
