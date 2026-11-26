@@ -1,30 +1,25 @@
-<!-- Criada para abrir o app já na galeria, com o botão de adicionar uma foto. -->
+<!-- Criada para abrir o app com navegação entre galeria, envio e admin. -->
 <script setup>
-import { ref } from 'vue';
-import Gallery from './components/Gallery.vue';
-import PhotoUpload from './components/PhotoUpload.vue';
+import { RouterLink, RouterView } from "vue-router";
+import { useCurrentUser } from "vuefire";
 
-const showUpload = ref(false);
-const gallery = ref(null);
-
-// Fecha o formulário e recarrega a lista com a foto recém-cadastrada.
-function closeUpload() {
-  showUpload.value = false;
-  gallery.value?.loadPhotos();
-}
+const user = useCurrentUser();
 </script>
 
 <template>
-  <main class='gallery-screen'>
-    <div class='gallery--header'>
-      <h1>Minhas fotos</h1>
-      <button v-if='!showUpload' class='btn-primary' @click='showUpload = true'>
-        Adicionar foto
-      </button>
-    </div>
+  <main class="gallery-screen">
+    <header class="gallery--header">
+      <h1>Pet's</h1>
+      <nav class="header-nav">
+        <RouterLink class="btn-primary" to="/add">Adicionar foto</RouterLink>
+        <template v-if="user">
+          <RouterLink class="btn-primary" to="/">Galeria</RouterLink>
+          <RouterLink class="btn-primary" to="/admin">Admin</RouterLink>
+        </template>
+      </nav>
+    </header>
 
-    <PhotoUpload v-if='showUpload' @success='closeUpload' />
-    <Gallery ref='gallery' />
+    <RouterView />
   </main>
 </template>
 
@@ -51,14 +46,15 @@ function closeUpload() {
   padding: 12px 16px;
   border: none;
   border-radius: var(--ds-radius-md);
-  background:transparent;
+  background: transparent;
   color: var(--ds-primary);
   cursor: pointer;
-  box-shadow: -2px 2px var(--ds-dark-700);
+  box-shadow: -2px 2px var(--ds-dark-400);
+  text-decoration: none;
 }
 
 .btn-primary:hover {
-  box-shadow: -2px 2px var(--ds-dark-900);
+  box-shadow: -3px 3px var(--ds-dark-400);
 }
 
 .btn-primary:disabled {
@@ -79,9 +75,11 @@ function closeUpload() {
   background: var(--ds-secondary);
 }
 
-.gallery--header button {
+.header-nav {
   position: absolute;
   top: var(--ds-spacing-xs);
   right: var(--ds-spacing-xs);
+  display: flex;
+  gap: var(--ds-spacing-sm);
 }
 </style>

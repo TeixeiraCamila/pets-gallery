@@ -31,23 +31,25 @@ function onImageError() {
   <article class="photo-card">
     <div class="photo-card-image">
       <template v-if="hasPhoto">
-        <img
-          v-if="!imageFailed"
-          class="photo-card-img"
-          :src="photo.imageUrl"
-          :alt="photo.title"
-          loading="lazy"
-          width="300"
-          height="500"
-          @load="onImageLoad"
-          @error="onImageError"
-        />
-        <span v-if="!imageLoaded && !imageFailed" class="photo-card-status"
-          >Carregando imagem...</span
-        >
-        <span v-else-if="imageFailed" class="photo-card-status"
-          >Imagem indisponível</span
-        >
+        <RouterLink class="photo-card-link" :to="`/photos/${photo.id}`">
+          <img
+            v-if="!imageFailed"
+            class="photo-card-img"
+            :src="photo.imageUrl"
+            :alt="photo.title"
+            loading="lazy"
+            width="300"
+            height="500"
+            @load="onImageLoad"
+            @error="onImageError"
+          />
+          <span v-if="!imageLoaded && !imageFailed" class="photo-card-status"
+            >Carregando imagem...</span
+          >
+          <span v-else-if="imageFailed" class="photo-card-status"
+            >Imagem indisponível</span
+          >
+        </RouterLink>
       </template>
       <div v-else class="photo-card-placeholder" aria-hidden="true"></div>
     </div>
@@ -86,6 +88,12 @@ function onImageError() {
   height: 100%;
   overflow: hidden;
   background: var(--ds-secondary);
+}
+
+.photo-card-link {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .photo-card-img {
