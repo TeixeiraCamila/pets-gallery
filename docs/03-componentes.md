@@ -1,34 +1,32 @@
-# 🧩 Componentes — Galeria de Fotos com Firebase
+# Componentes
 
-> Lista de componentes (Vue SFCs) e serviços necessários.
+Componentes, views, composables e serviços do My Pets.
 
-## 1. Componentes Vue (SFCs)
+## Views
 
-| Componente                   | Tipo      | Responsabilidades                                 |
-| ---------------------------- | --------- | ------------------------------------------------- |
-| `App.vue`                    | Raiz      | Orquestra a tela (header + galeria)               |
-| `components/Gallery.vue`     | Container | Grid de fotos via `useCollection` (vuefire)       |
-| `components/PhotoCard.vue`   | Item      | Thumbnail + ações (editar/excluir)                |
-| `components/Lightbox.vue`    | Modal     | Foto em grande, anterior/seguinte, fechar         |
-| `components/UploadModal.vue` | Modal     | Selecionar arquivo(s), preview, enviar ao Storage |
-| `components/Header.vue`      | Barra     | Título, botão upload, logout                      |
-| `components/LoadingGrid.vue` | Estado    | Skeletons durante o carregamento                  |
-| `components/EmptyState.vue`  | Estado    | CTA "Adicionar primeira foto"                     |
+| Arquivo | Rota | Função |
+|---|---|---|
+| `src/views/GalleryView.vue` | `/` | Mostra a galeria pública |
+| `src/views/AddPhotoView.vue` | `/add` | Mostra o formulário e volta para a galeria após o envio |
+| `src/views/PhotoView.vue` | `/photos/:id` | Mostra uma foto e exclui quando o administrador estiver logado |
+| `src/views/AdminView.vue` | `/admin` | Faz login e logout do administrador |
 
-## 2. Serviços / Infraestrutura
+## Componentes
 
-- `src/firebase.js`
-  - Firebase App
-  - **Firestore** → `db`
-  - **Auth** → `auth`
-  - **Storage** → `storage` (a adicionar)
-- VueFire
-  - `VueFireAuth` ✅ (registrado)
-  - `VueFireFirestore` (a adicionar)
-  - `VueFireStorage` (a adicionar)
-- Composables sugeridos: `useAuthUser`, `useGallery` (lista de fotos)
+| Arquivo | Função |
+|---|---|
+| `src/App.vue` | Mantém o cabeçalho, a navegação e o `RouterView` |
+| `src/components/Gallery.vue` | Busca fotos, calcula vagas e embaralha cards |
+| `src/components/PhotoCard.vue` | Mostra a imagem, o placeholder ou o estado de erro |
+| `src/components/PhotoUpload.vue` | Envia a imagem e os metadados |
+| `src/components/LoadingView.vue` | Anima a tela de carregamento com GSAP |
 
----
+## Serviços e composables
 
-**Próximo documento:** [04 — Modelo de Dados](04-modelo-dados.md)
-**Voltar ao índice:** `docs/README.md`
+| Arquivo | Função |
+|---|---|
+| `src/services/photoService.js` | Chama Cloudinary e Data Connect |
+| `src/services/authService.js` | Chama login, logout e traduz erros do Firebase |
+| `src/composables/useLoading.js` | Controla o loading global com contador de operações |
+| `src/router/index.js` | Liga as rotas às views e aciona o loading nas navegações |
+| `src/firebase.js` | Inicializa o Firebase e exporta `auth` |

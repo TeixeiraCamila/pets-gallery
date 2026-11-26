@@ -1,9 +1,10 @@
-// Criado para mapear as telas públicas, o formulário e o login administrativo.
+// Liga galeria, formulário, detalhe da foto e login administrativo.
 import { createRouter, createWebHistory } from 'vue-router';
 import AdminView from '../views/AdminView.vue';
 import AddPhotoView from '../views/AddPhotoView.vue';
 import GalleryView from '../views/GalleryView.vue';
 import PhotoView from '../views/PhotoView.vue';
+import { startLoading, stopLoading } from '../composables/useLoading';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -14,5 +15,9 @@ const router = createRouter({
     { path: '/admin', name: 'admin', component: AdminView },
   ],
 });
+
+// Abre o loading no início da navegação e fecha após a confirmação.
+router.beforeEach(() => startLoading());
+router.afterEach(() => stopLoading());
 
 export default router;

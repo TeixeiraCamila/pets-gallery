@@ -1,4 +1,4 @@
-<!-- Criada para exibir a imagem de uma foto ou um card branco quando não há imagem. -->
+<!-- Mostra a imagem da foto ou um card branco na vaga livre. -->
 <script setup>
 import { computed, ref } from "vue";
 
@@ -12,15 +12,15 @@ const props = defineProps({
 const imageLoaded = ref(false);
 const imageFailed = ref(false);
 
-// Informa se o card recebeu uma foto para exibir.
+// Verifica se o card tem imagem para mostrar.
 const hasPhoto = computed(() => Boolean(props.photo?.imageUrl));
 
-// Marca a imagem como carregada para esconder o aviso de espera.
+// Marca o carregamento da imagem para esconder o aviso.
 function onImageLoad() {
   imageLoaded.value = true;
 }
 
-// Mostra um aviso simples quando a imagem não pode ser exibida.
+// Mostra o aviso de imagem indisponível.
 function onImageError() {
   imageLoaded.value = true;
   imageFailed.value = true;
@@ -57,7 +57,7 @@ function onImageError() {
 </template>
 
 <style scoped>
-/* Selo com borda picotada; o zoom no hover altera só a imagem. */
+/* Borda picotada no card; o hover amplia a imagem. */
 .photo-card {
   --stamp-hole: 4px;
   --stamp-step: 12px;
@@ -70,17 +70,58 @@ function onImageError() {
   background: var(--ds-light-100);
   filter: drop-shadow(0 1px 1px rgb(10 10 11 / 12%));
   -webkit-mask:
-    radial-gradient(circle at 50% 0, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
-    radial-gradient(circle at 50% 100%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
-    radial-gradient(circle at 0 50%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y,
-    radial-gradient(circle at 100% 50%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y;
+    radial-gradient(
+        circle at 50% 0,
+        transparent var(--stamp-hole),
+        #000 calc(var(--stamp-hole) + 0.5px)
+      )
+      0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(
+        circle at 50% 100%,
+        transparent var(--stamp-hole),
+        #000 calc(var(--stamp-hole) + 0.5px)
+      )
+      0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(
+        circle at 0 50%,
+        transparent var(--stamp-hole),
+        #000 calc(var(--stamp-hole) + 0.5px)
+      )
+      0 0 / 100% var(--stamp-step) repeat-y,
+    radial-gradient(
+        circle at 100% 50%,
+        transparent var(--stamp-hole),
+        #000 calc(var(--stamp-hole) + 0.5px)
+      )
+      0 0 / 100% var(--stamp-step) repeat-y;
   -webkit-mask-composite: source-in;
   mask:
-    radial-gradient(circle at 50% 0, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
-    radial-gradient(circle at 50% 100%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / var(--stamp-step) 100% repeat-x,
-    radial-gradient(circle at 0 50%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y,
-    radial-gradient(circle at 100% 50%, transparent var(--stamp-hole), #000 calc(var(--stamp-hole) + 0.5px)) 0 0 / 100% var(--stamp-step) repeat-y;
+    radial-gradient(
+        circle at 50% 0,
+        transparent var(--stamp-hole),
+        #000 calc(var(--stamp-hole) + 0.5px)
+      )
+      0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(
+        circle at 50% 100%,
+        transparent var(--stamp-hole),
+        #000 calc(var(--stamp-hole) + 0.5px)
+      )
+      0 0 / var(--stamp-step) 100% repeat-x,
+    radial-gradient(
+        circle at 0 50%,
+        transparent var(--stamp-hole),
+        #000 calc(var(--stamp-hole) + 0.5px)
+      )
+      0 0 / 100% var(--stamp-step) repeat-y,
+    radial-gradient(
+        circle at 100% 50%,
+        transparent var(--stamp-hole),
+        #000 calc(var(--stamp-hole) + 0.5px)
+      )
+      0 0 / 100% var(--stamp-step) repeat-y;
   mask-composite: intersect;
+  transition: transform 180ms ease;
 }
 
 .photo-card-image {
@@ -101,10 +142,9 @@ function onImageError() {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 180ms ease;
 }
 
-.photo-card:hover .photo-card-img {
+.photo-card:hover {
   transform: scale(1.06);
 }
 

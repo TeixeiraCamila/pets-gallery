@@ -1,18 +1,18 @@
-// Criado para concentrar as operações de login do administrador.
+// Reúne login, logout e mensagens de erro do Firebase Auth.
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { auth } from '../firebase';
 
-// Entra com e-mail e senha no Firebase Authentication.
+// Envia e-mail e senha ao Firebase Auth.
 export function signIn(email, password) {
   return signInWithEmailAndPassword(auth, email, password);
 }
 
-// Encerra a sessão atual do Firebase Authentication.
+// Encerra a sessão do administrador.
 export function signOutUser() {
   return signOut(auth);
 }
 
-// Traduz erros comuns do Firebase para mensagens em pt-BR.
+// Traduz erros do Firebase para português.
 export function authErrorMessage(error) {
   const messages = {
     'auth/invalid-email': 'E-mail inválido.',

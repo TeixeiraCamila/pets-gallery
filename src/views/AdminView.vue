@@ -1,4 +1,4 @@
-<!-- Criada para autenticar o administrador e liberar ações restritas. -->
+<!-- Autentica o administrador e libera a exclusão de fotos. -->
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
@@ -12,7 +12,7 @@ const password = ref('');
 const error = ref('');
 const loading = ref(false);
 
-// Entra com e-mail e senha e volta para a galeria.
+// Envia as credenciais e retorna à galeria.
 async function handleSubmit() {
   error.value = '';
   loading.value = true;

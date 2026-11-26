@@ -1,4 +1,4 @@
-// Ponto de entrada do app: ativa o VueFire e mostra a aplicação na tela.
+// Ativa VueFire, roteador e monta o app.
 import { createApp } from 'vue';
 import './assets/css/reset.css';
 import './style.css';

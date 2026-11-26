@@ -1,83 +1,137 @@
-# My Dogs — Design System
+# My Pets Design System
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Type:** Visual Design Guidelines  
-**Style:** Minimalist · Monochromatic · Editorial
+**Style:** Minimalist · Editorial · Cream and Navy
 
 ---
 
 # 1. Design Philosophy
 
-O My Dogs utiliza uma identidade visual minimalista, baseada em contraste, tipografia e organização visual.
+O My Pets utiliza uma identidade visual minimalista, baseada em contraste, tipografia e organização visual.
 
-A interface deve valorizar as fotografias, mantendo os elementos de navegação discretos e funcionais.
+Valorize as fotografias e mantenha a navegação discreta e funcional.
 
 ### Design Principles
 
 - **Minimalism:** evitar elementos decorativos desnecessários.
 - **Visual hierarchy:** utilizar tipografia, espaçamento e contraste para organizar informações.
-- **Photography first:** as fotografias devem ser o principal elemento visual da aplicação.
+- **Photography first:** mantenha as fotografias como elemento principal da tela.
 - **Consistency:** manter padrões visuais entre páginas e componentes.
 - **Simplicity:** priorizar interações intuitivas e interfaces fáceis de utilizar.
 
 # 2. Colour Palette
 
-A paleta utiliza preto e branco como cores principais, complementados por tons neutros de cinza.
+A paleta usa creme quente e azul-marinho como cores principais, complementados por cinzas com tom bege ou azulado.
 
 ## 2.1 Theme Colours
 
 | Name | HEX | Usage |
 |---|---|---|
-| Black | `#0A0A0B` | Primary background, text and buttons |
-| White | `#FFFFFF` | Main background and text on dark surfaces |
+| Primary (`--ds-primary`) | `#F8F0E3` | Text, icons and light surfaces |
+| Secondary (`--ds-secondary`) | `#030E27` | Page background and dark surfaces |
 
 ## 2.2 Dark Grayscale
 
 | Name | HEX | Usage |
 |---|---|---|
-| Dark 900 | `#0A0A0B` | Primary dark |
-| Dark 800 | `#1E1F1F` | Dark surfaces |
-| Dark 700 | `#2D2F2F` | Secondary dark |
-| Dark 600 | `#373939` | Borders and dark elements |
-| Dark 500 | `#505050` | Secondary text |
-| Dark 400 | `#5B5C5D` | Disabled and muted elements |
+| Dark 900 | `#030E27` | Primary dark, same as secondary |
+| Dark 800 | `#101C35` | Dark surfaces |
+| Dark 700 | `#1E2A42` | Secondary dark, button shadow |
+| Dark 600 | `#303B51` | Dark elements |
+| Dark 500 | `#566074` | Secondary text |
+| Dark 400 | `#7D8798` | Disabled and muted elements |
 
 ## 2.3 Light Grayscale
 
 | Name | HEX | Usage |
 |---|---|---|
-| Light 50 | `#FFFFFF` | Main background |
-| Light 100 | `#F0F0F0` | Secondary background |
-| Light 200 | `#E0E0E0` | Subtle surfaces |
-| Light 300 | `#D1D1D1` | Borders |
-| Light 400 | `#C2C2C2` | Dividers |
-| Light 500 | `#B2B2B2` | Muted elements |
+| Light 50 | `#F8F0E3` | Primary light, same as primary |
+| Light 100 | `#F2EADC` | Photo card background |
+| Light 200 | `#E8DFD0` | Subtle surfaces |
+| Light 300 | `#D8CEBD` | Borders |
+| Light 400 | `#C5BAA8` | Dividers |
+| Light 500 | `#A99E8D` | Muted elements |
 
-*The grayscale values are based on the visual reference and can be adjusted during implementation.*
+*Error colour:* `#C65B50`, applied by the global `.error` class.
+
+*The values above mirror `src/style.css`. Grays carry warm and navy tints instead of neutral gray.*
 
 ## 2.4 CSS Variables
 
 ```css
 :root {
   /* Theme */
-  --color-primary: #0a0a0b;
-  --color-secondary: #ffffff;
+  --ds-primary: #f8f0e3;
+  --ds-secondary: #030e27;
 
   /* Dark grayscale */
-  --color-dark-900: #0a0a0b;
-  --color-dark-800: #1e1f1f;
-  --color-dark-700: #2d2f2f;
-  --color-dark-600: #373939;
-  --color-dark-500: #505050;
-  --color-dark-400: #5b5c5d;
+  --ds-dark-900: #030e27;
+  --ds-dark-800: #101c35;
+  --ds-dark-700: #1e2a42;
+  --ds-dark-600: #303b51;
+  --ds-dark-500: #566074;
+  --ds-dark-400: #7d8798;
 
   /* Light grayscale */
-  --color-light-50: #ffffff;
-  --color-light-100: #f0f0f0;
-  --color-light-200: #e0e0e0;
-  --color-light-300: #d1d1d1;
-  --color-light-400: #c2c2c2;
-  --color-light-500: #b2b2b2;
+  --ds-light-50: #f8f0e3;
+  --ds-light-100: #f2eadc;
+  --ds-light-200: #e8dfd0;
+  --ds-light-300: #d8cebd;
+  --ds-light-400: #c5baa8;
+  --ds-light-500: #a99e8d;
+
+  /* Font family & weights */
+  --ds-font-primary: "Gilroy", Arial, sans-serif;
+  --ds-font-light: 300;
+  --ds-font-regular: 400;
+  --ds-font-medium: 500;
+  --ds-font-bold: 700;
+
+  /* Type scale */
+  --ds-text-h1: 48px;
+  --ds-text-h2: 36px;
+  --ds-text-h3: 24px;
+  --ds-text-h4: 18px;
+  --ds-text-p1: 16px;
+  --ds-text-p2: 14px;
+  --ds-text-p3: 12px;
+
+  /* Spacing */
+  --ds-spacing-xs: 4px;
+  --ds-spacing-sm: 8px;
+  --ds-spacing-md: 16px;
+  --ds-spacing-lg: 24px;
+  --ds-spacing-xl: 32px;
+  --ds-spacing-2xl: 48px;
+  --ds-spacing-3xl: 64px;
+  --ds-spacing-4xl: 96px;
+
+  /* Radius */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+
+  /* Border */
+  --ds-border-color: var(--ds-primary);
+  --ds-border-width: 1px;
+}
+```
+
+Base global:
+
+```css
+body {
+  font-family: var(--ds-font-primary);
+  font-size: var(--ds-text-p1);
+  font-weight: var(--ds-font-light);
+  color: var(--ds-primary);
+  background-color: var(--ds-secondary);
+}
+
+.error {
+  color: #c65b50;
+  font-size: var(--ds-text-p2);
 }
 ```
 
@@ -87,27 +141,27 @@ A paleta utiliza preto e branco como cores principais, complementados por tons n
 
 **Primary Font:** Gilroy
 
-The typography should be geometric, clean and modern, with good readability.
+Use geometria, limpeza e legibilidade na tipografia.
 
-Use the following font weights:
+Gilroy Light (300) e Gilroy ExtraBold (700) têm arquivos locais. Os tokens 400 e 500 existem; o navegador sintetiza esses pesos.
 
 | Weight | Value | Usage |
 |---|---:|---|
-| Light | 300 | Secondary information |
+| Light | 300 | Body text and secondary information |
 | Regular | 400 | Body text |
 | Medium | 500 | Subtitles and labels |
 | Bold | 700 | Headings and emphasis |
 
-If Gilroy font files are unavailable, use a visually similar sans-serif fallback.
+Use `Arial` como fallback.
 
 ```css
 :root {
-  --font-primary: 'Gilroy', Arial, sans-serif;
+  --ds-font-primary: "Gilroy", Arial, sans-serif;
 
-  --font-light: 300;
-  --font-regular: 400;
-  --font-medium: 500;
-  --font-bold: 700;
+  --ds-font-light: 300;
+  --ds-font-regular: 400;
+  --ds-font-medium: 500;
+  --ds-font-bold: 700;
 }
 ```
 
@@ -119,22 +173,22 @@ If Gilroy font files are unavailable, use a visually similar sans-serif fallback
 | H2 | 36px | Bold | Section headings |
 | H3 | 24px | Medium | Component headings |
 | H4 | 18px | Medium | Small headings |
-| P1 | 16px | Regular | Main body text |
-| P2 | 14px | Regular | Secondary text |
+| P1 | 16px | Light | Main body text |
+| P2 | 14px | Light | Secondary text and errors |
 | P3 | 12px | Light | Captions and metadata |
 
 ### Typography CSS
 
 ```css
 :root {
-  --text-h1: 3rem;
-  --text-h2: 2.25rem;
-  --text-h3: 1.5rem;
-  --text-h4: 1.125rem;
+  --ds-text-h1: 48px;
+  --ds-text-h2: 36px;
+  --ds-text-h3: 24px;
+  --ds-text-h4: 18px;
 
-  --text-p1: 1rem;
-  --text-p2: 0.875rem;
-  --text-p3: 0.75rem;
+  --ds-text-p1: 16px;
+  --ds-text-p2: 14px;
+  --ds-text-p3: 12px;
 }
 ```
 
@@ -157,14 +211,14 @@ Use consistent spacing to maintain visual rhythm and separation between elements
 
 ```css
 :root {
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-2xl: 48px;
-  --spacing-3xl: 64px;
-  --spacing-4xl: 96px;
+  --ds-spacing-xs: 4px;
+  --ds-spacing-sm: 8px;
+  --ds-spacing-md: 16px;
+  --ds-spacing-lg: 24px;
+  --ds-spacing-xl: 32px;
+  --ds-spacing-2xl: 48px;
+  --ds-spacing-3xl: 64px;
+  --ds-spacing-4xl: 96px;
 }
 ```
 
@@ -173,14 +227,15 @@ Use consistent spacing to maintain visual rhythm and separation between elements
 - Use a centered content container.
 - Maintain consistent horizontal page padding.
 - Avoid excessive empty space in functional areas.
-- Use CSS Grid for photo galleries.
+- Use Flexbox with wrapping for the photo gallery.
 - Use Flexbox for navigation and component alignment.
+- Keep the header sticky at the top.
 - Keep the layout responsive.
-- Prioritize the available space for photographs.
+- Reserve espaço para as fotografias.
 
 # 5. Border Radius & Borders
 
-The interface should use subtle borders and restrained corner rounding.
+Use bordas sutis e cantos com arredondamento contido.
 
 | Element | Radius |
 |---|---:|
@@ -192,43 +247,50 @@ The interface should use subtle borders and restrained corner rounding.
 
 ```css
 :root {
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
 
-  --border-color: #d1d1d1;
-  --border-width: 1px;
+  --ds-border-color: var(--ds-primary);
+  --ds-border-width: 1px;
 }
 ```
+
+The border color follows `--ds-primary`, so it changes with the theme.
 
 Avoid excessive rounded elements and pill-shaped components.
 
 # 6. Buttons
 
-Buttons should have simple shapes, clear labels and consistent dimensions.
+Use formas simples, rótulos claros e medidas consistentes nos botões.
 
 ## 6.1 Primary Button
 
-- Background: `#0A0A0B`
-- Text: `#FFFFFF`
+Used for the header links and actions.
+
+- Background: transparent
+- Text: `--ds-primary` (`#F8F0E3`)
 - Font size: 16px
-- Font weight: Regular
+- Font weight: Light (300)
 - Border radius: 6px
-- Padding: 16px 32px
+- Padding: 12px 16px
+- Shadow: `-2px 2px var(--ds-dark-400)`
 
 ### States
 
-| State | Background | Text |
-|---|---|---|
-| Default | `#2D2F2F` | `#FFFFFF` |
-| Hover | `#0A0A0B` | `#FFFFFF` |
-| Disabled | `#5B5C5D` | `#FFFFFF` |
+| State | Background | Text | Shadow |
+|---|---|---|---|
+| Default | Transparent | `#F8F0E3` | `-2px 2px var(--ds-dark-400)` |
+| Hover | Transparent | `#F8F0E3` | `-3px 3px var(--ds-dark-400)` |
+| Disabled | `--ds-dark-400` | `--ds-secondary` | None |
+
+Action buttons inside views use solid `--ds-primary` background with `--ds-secondary` text.
 
 ## 6.2 Secondary Button
 
 - Background: Transparent
-- Text: `#0A0A0B`
-- Border: 1px solid `#B2B2B2`
+- Text: `--ds-primary`
+- Border: 1px solid `--ds-border-color`
 - Font size: 16px
 - Border radius: 6px
 
@@ -236,9 +298,9 @@ Buttons should have simple shapes, clear labels and consistent dimensions.
 
 | State | Background | Border |
 |---|---|---|
-| Default | `#FFFFFF` | `#B2B2B2` |
-| Hover | `#0A0A0B` | `#0A0A0B` |
-| Disabled | `#F0F0F0` | `#F0F0F0` |
+| Default | Transparent | `--ds-border-color` |
+| Hover | `--ds-primary` | `--ds-primary` |
+| Disabled | `--ds-dark-400` | `--ds-dark-400` |
 
 ## 6.3 Icon Button
 
@@ -261,13 +323,13 @@ Guidelines:
 
 # 7. Form Elements
 
-Inputs should follow the same minimalist visual language.
+Use a mesma linguagem visual dos botões nos inputs.
 
 ### Text Input
 
-- Background: `#FFFFFF`
-- Text: `#0A0A0B`
-- Border: 1px solid `#B2B2B2`
+- Background: `--ds-secondary` (`#030E27`)
+- Text: `--ds-primary` (`#F8F0E3`)
+- Border: 1px solid `--ds-border-color`
 - Border radius: 6px
 - Padding: 12px 16px
 
@@ -275,92 +337,82 @@ Inputs should follow the same minimalist visual language.
 
 | State | Border |
 |---|---|
-| Default | `#B2B2B2` |
-| Focus | `#0A0A0B` |
-| Error | Use a distinct error indicator |
-| Disabled | `#E0E0E0` |
+| Default | `--ds-border-color` |
+| Focus | `--ds-primary` |
+| Error | `#C65B50` |
+| Disabled | `--ds-dark-400` |
 
-Labels should remain visible and should not rely exclusively on placeholders.
+Use rótulos visíveis em vez de placeholder.
 
 # 8. Navigation / Topbar
 
-The topbar should be minimal, with a height of approximately 70px.
+The header stays visible while the page scrolls.
 
 ### Structure
 
-- Application logo or name.
-- Main navigation.
-- Search action.
-- Optional user or settings actions.
+- Application name (`Pet's`).
+- Main navigation with links to gallery, upload and admin.
 
 ### Guidelines
 
-- Height: 70px.
-- Background: `#FFFFFF`.
-- Text: `#0A0A0B`.
-- Bottom border: 1px solid `#D1D1D1`.
-- Align elements vertically.
+- Position: sticky at `top: 0`, with `z-index: 1`.
+- Background: `--ds-secondary`.
+- Text: `--ds-primary`.
+- Padding bottom: `--ds-spacing-md`.
+- Navigation aligned to the top right with `--ds-spacing-sm` gap.
 - Keep navigation simple and unobtrusive.
 
-On smaller screens, navigation should adapt to a compact layout.
+Adapte a navegação a telas menores.
 
 # 9. Gallery Components
 
-The gallery is the main feature of My Dogs. Its components must prioritize photography.
+The gallery is the main feature of My Pets. Its components must prioritize photography.
 
 ## 9.1 Gallery Grid
 
-Use CSS Grid to display photographs.
+Use Flexbox with wrapping to display photographs.
 
 Guidelines:
-- Responsive column count.
-- Consistent spacing between images.
+- Cards up to 100px wide and 140px tall.
+- Consistent 16px spacing between cards.
+- Preencha as vagas com cards brancos quando houver menos fotos que vagas.
+- Mix photos and blank cards in the same grid.
 - Avoid unnecessary borders.
 - Maintain consistent visual alignment.
 - Use appropriate image rendering.
 - Preserve image quality.
 
-The number of columns should adapt to screen width rather than remain fixed.
-
 ## 9.2 Photo Card
 
-Each photo card should prioritize the image itself.
+Priorize a imagem no card.
 
-Optional elements:
-- Image.
-- Date.
-- Photo description.
-- Favorite action.
-- Additional actions.
+Elements:
+- Image with a perforated stamp border.
+- Link to the photo view.
+- Card branco para vaga livre.
 
 Guidelines:
-- Keep metadata visually secondary.
-- Avoid excessive text over photographs.
-- Use subtle interaction feedback.
-- Provide a consistent image ratio when appropriate.
+- Keep the card at 100px × 140px.
+- Use `--ds-light-100` as the card background.
+- Amplie a imagem no hover até `scale(1.06)` em 180ms.
+- Provide loading and error states for images.
 
 ## 9.3 Image Viewer
 
-The image viewer should provide a distraction-free experience.
+The photo view shows a single photograph on the dark background.
 
-Recommended elements:
-- Large photograph.
-- Close action.
-- Previous and next navigation.
-- Photo metadata.
-- Optional image actions.
-
-Use a dark background when displaying photographs in an expanded viewer to emphasize the image.
+Elementos:
+- Foto grande com `max-height: 70svh` e `object-fit: contain`.
+- Título e descrição da foto.
+- Ação de exclusão para o administrador logado.
 
 ## 9.4 Empty State
 
-When the gallery has no photographs:
+Com menos fotos do que vagas:
 
-- Display a simple message.
-- Explain that no photos have been added.
-- Provide a clear action to upload the first photograph.
-
-Avoid unnecessary illustrations and decorative elements.
+- Preencha as vagas com cards brancos.
+- Use the same card dimensions and spacing as photo cards.
+- Avoid unnecessary illustrations and decorative elements.
 
 # 10. Responsive Design
 
@@ -376,7 +428,7 @@ The application must work on desktop, tablet and mobile.
 
 ### Guidelines
 
-- Adjust gallery columns according to available width.
+- Ajuste a quantidade de cards conforme largura e altura disponíveis.
 - Reduce page padding on mobile.
 - Avoid horizontal overflow.
 - Keep buttons and interactive elements accessible.
@@ -385,14 +437,14 @@ The application must work on desktop, tablet and mobile.
 
 # 11. Interaction & Animation
 
-Animations should be subtle and functional.
+Use animações sutis e funcionais.
 
-Recommended interactions:
+Interações:
 - Button hover transitions.
 - Image hover effects.
 - Smooth modal transitions.
 - Visual feedback during uploads.
-- Loading indicators.
+- GSAP loading page with a two-second minimum display.
 
 Guidelines:
 - Prefer short transitions.
@@ -411,18 +463,18 @@ Accessibility must be considered in every component.
 - Support keyboard navigation.
 - Provide visible focus indicators.
 - Do not communicate status through color alone.
-- Use appropriate ARIA attributes when necessary.
+- Use atributos ARIA quando o elemento exigir.
 
 # 13. Implementation Guidelines
 
-When implementing the Design System:
+Ao aplicar o Design System:
 
-1. Centralize reusable colors, typography and spacing in CSS variables.
+1. Centralize reusable colors, typography and spacing in CSS variables with the `--ds-` prefix.
 2. Keep component styles consistent.
-3. Avoid hardcoded values when an existing design token is available.
+3. Use tokens existentes antes de valores fixos.
 4. Prefer reusable components for repeated interface elements.
 5. Keep gallery components focused on displaying and interacting with photographs.
-6. Preserve the monochromatic visual identity.
+6. Preserve the cream and navy visual identity.
 7. Avoid introducing additional colors without a functional reason.
 
 ---
@@ -431,16 +483,17 @@ When implementing the Design System:
 
 | Category | Definition |
 |---|---|
-| Visual Style | Minimalist / Monochromatic |
-| Primary Color | `#0A0A0B` |
-| Secondary Color | `#FFFFFF` |
-| Font Family | Gilroy |
-| Font Weights | 300, 400, 500, 700 |
+| Visual Style | Minimalist / Editorial |
+| Primary Color | `#F8F0E3` |
+| Secondary Color | `#030E27` |
+| Error Color | `#C65B50` |
+| Font Family | Gilroy, Arial fallback |
+| Font Weights | 300 e 700 com arquivos locais; tokens 400 e 500 declarados |
 | Button Radius | 6px |
 | Input Radius | 6px |
-| Topbar Height | 70px |
+| Header | Sticky, `--ds-secondary` background |
 | Layout | Responsive |
-| Gallery | CSS Grid |
+| Gallery | Flexbox with wrapping, 100px × 140px cards |
 | Main Priority | Photography |
 
-**Final Principle:** The interface should remain visually simple, allowing the photographs to be the main focus of the My Dogs experience.
+**Princípio final:** mantenha a interface simples e as fotografias em foco.

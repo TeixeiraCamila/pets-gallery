@@ -1,23 +1,37 @@
-# 📚 Documentação — Galeria de Fotos com Firebase
+# My Pets
 
-Índice da documentação do projeto.
+Galeria de fotos de cães. Vue 3, Vite, Firebase Data Connect e Cloudinary.
 
-## Documentos
+## Rotas
 
-| # | Arquivo | Conteúdo |
-|---|---|---|
-| 00 | [comandos-uteis.md](00-comandos-uteis.md) | Comandos úteis do Firebase Data Connect |
-| 01 | [analise-projeto.md](01-analise-projeto.md) | Stack, estrutura e estado atual da implementação |
-| 02 | [requisitos.md](02-requisitos.md) | Requisitos funcionais e não funcionais |
-| 03 | [componentes.md](03-componentes.md) | Componentes Vue e serviços necessários |
-| 04 | [modelo-dados.md](04_modelo_dados.md) | Modelo de dados (Firebase Data Connect) |
-| 05 | [plano-tela-login-cadastro.md](05-plano-tela-login-cadastro.md) | Plano da primeira tela: Login/Cadastro |
+| Rota | Função |
+|---|---|
+| `/` | Galeria com fotos e cards vazios |
+| `/add` | Formulário de envio de foto |
+| `/photos/:id` | Detalhe da foto; exclusão exige login |
+| `/admin` | Login do administrador |
 
-## Resumo Rápido
+A galeria e o envio são públicos. O login usa Firebase Authentication e habilita a exclusão na view da foto.
 
-- **Stack:** Vue 3 + Vite + Firebase 12 + Firebase Data Connect
-- **Auth:** Email/Senha ✅ configurado
-- **Status:** Scaffolding do Firebase/Data Connect concluído; galeria ainda não implementada
-- **Próximo passo:** implementar a tela de Login/Cadastro
+## Comandos
 
-**Ver também:** [04 — Modelo de Dados](04_modelo_dados.md)
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+O envio de fotos usa três variáveis: `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` e `VITE_CLOUDINARY_FOLDER`.
+
+## Documentação
+
+| Arquivo | Conteúdo |
+|---|---|
+| [00 Comandos úteis](docs/00-comandos-uteis.md) | Comandos do Firebase Data Connect |
+| [01 Análise do projeto](docs/01-analise-projeto.md) | Stack, estrutura e estado atual |
+| [02 Requisitos](docs/02-requisitos.md) | Requisitos funcionais e não funcionais |
+| [03 Componentes](docs/03-componentes.md) | Views, componentes e serviços |
+| [04 Modelo de dados](docs/04-modelo_dados.md) | Schema e operações do Data Connect |
+| [05 Autenticação](docs/05_plano_tela_login-cadastro.md) | Login administrativo e exclusão de fotos |
+| [06 Design system](docs/06-design-system.md) | Cores, tipografia, espaçamento e componentes |

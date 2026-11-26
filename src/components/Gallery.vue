@@ -2,23 +2,23 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import PhotoCard from "./PhotoCard.vue";
 import { listPhotos } from "../services/photoService";
+import { startLoading, stopLoading } from "../composables/useLoading";
 
 const CARD_WIDTH = 100;
 const CARD_HEIGHT = 140;
 
 const photos = ref([]);
-const loading = ref(false);
 const error = ref("");
 const galleryElement = ref(null);
 const capacity = ref(0);
 let resizeObserver = null;
 
-// Preenche as vagas restantes com cards brancos.
+// Calcula quantas vagas ficam sem foto.
 const placeholderCount = computed(() =>
   Math.max(0, capacity.value - photos.value.length),
 );
 
-// Junta fotos e cards brancos em uma lista única e aleatória.
+// Junta fotos e vagas livres em uma lista e embaralha.
 const cards = computed(() => {
   const photoCards = photos.value.map((photo) => ({ id: photo.id, photo }));
   const blankCards = Array.from({ length: placeholderCount.value }, (_, index) => ({
@@ -29,7 +29,7 @@ const cards = computed(() => {
   return shuffleCards([...photoCards, ...blankCards]);
 });
 
-// Embaralha os cards com Fisher-Yates, sem alterar o array original.
+// Embaralha uma cópia dos cards com Fisher-Yates.
 function shuffleCards(array) {
   const shuffled = [...array];
 
@@ -41,7 +41,7 @@ function shuffleCards(array) {
   return shuffled;
 }
 
-// Calcula quantas vagas de card cabem na área disponível da galeria.
+// Calcula a capacidade da galeria em largura e altura.
 function updateCapacity() {
   const element = galleryElement.value;
   if (!element) return;
@@ -58,20 +58,20 @@ function updateCapacity() {
   capacity.value = columns * rows;
 }
 
-// Busca as fotos no banco assim que a galeria abre.
+// Busca as fotos no Data Connect ao abrir a galeria.
 async function loadPhotos() {
-  loading.value = true;
+  startLoading();
   error.value = "";
   try {
     photos.value = await listPhotos();
   } catch (e) {
     error.value = e?.message || "Falha ao carregar as fotos.";
   } finally {
-    loading.value = false;
+    stopLoading();
   }
 }
 
-// Permite atualizar a lista quando uma nova foto é cadastrada.
+// Expõe a busca para recarregar a galeria após o envio.
 defineExpose({ loadPhotos });
 
 onMounted(() => {
@@ -86,8 +86,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
 
 <template>
   <section ref="galleryElement" class="gallery">
-    <div v-if="loading" class="gallery-status">Carregando fotos...</div>
-    <p v-else-if="error" class="error">{{ error }}</p>
+    <p v-if="error" class="error">{{ error }}</p>
     <div v-else class="gallery-grid">
       <PhotoCard v-for="card in cards" :key="card.id" :photo="card.photo" />
     </div>
@@ -101,6 +100,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
   flex: 1;
   display: flex;
   flex-direction: column;
+  padding: 0 var(--ds-spacing-lg);;
   gap: var(--ds-spacing-md);
 }
 
@@ -112,13 +112,6 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
   align-content: flex-start;
   justify-content: center;
   gap: var(--ds-spacing-md);
-  overflow: auto;
-}
-
-.gallery-status {
-  font-size: var(--ds-text-p2);
-  color: var(--ds-dark-600);
-  text-align: center;
-  padding: var(--ds-spacing-lg) 0;
+  /* overflow: auto; */
 }
 </style>

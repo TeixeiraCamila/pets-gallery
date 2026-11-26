@@ -1,4 +1,4 @@
-# Criado para gravar fotos: cria o registro (público) e exclui uma foto (exige login).
+# Grava fotos: cria registro público e exclui com login.
 mutation CreatePhoto(
   $imageUrl: String!,
   $title: String!,

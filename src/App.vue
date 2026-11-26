@@ -1,7 +1,9 @@
-<!-- Criada para abrir o app com navegação entre galeria, envio e admin. -->
+<!-- Mantém a navegação entre galeria, envio e administração. -->
 <script setup>
 import { RouterLink, RouterView } from "vue-router";
 import { useCurrentUser } from "vuefire";
+import LoadingView from "./components/LoadingView.vue";
+import { isLoading } from "./composables/useLoading";
 
 const user = useCurrentUser();
 </script>
@@ -20,6 +22,7 @@ const user = useCurrentUser();
     </header>
 
     <RouterView />
+    <LoadingView v-if='isLoading' />
   </main>
 </template>
 
@@ -29,8 +32,7 @@ const user = useCurrentUser();
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--ds-spacing-md);
-  padding: var(--ds-spacing-lg);
+  gap: var(--ds-spacing-xl);
 }
 
 .gallery-screen h1 {
@@ -73,12 +75,13 @@ const user = useCurrentUser();
   z-index: 1;
   padding-bottom: var(--ds-spacing-md);
   background: var(--ds-secondary);
+  padding: 0 var(--ds-spacing-lg);
 }
 
 .header-nav {
   position: absolute;
-  top: var(--ds-spacing-xs);
-  right: var(--ds-spacing-xs);
+  top: var(--ds-spacing-md);
+  right: var(--ds-spacing-md);
   display: flex;
   gap: var(--ds-spacing-sm);
 }

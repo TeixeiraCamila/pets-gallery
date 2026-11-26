@@ -1,31 +1,34 @@
-<!-- Criada para mostrar uma foto e permitir exclusão ao administrador. -->
+<!-- Mostra uma foto e permite a exclusão pelo administrador. -->
 <script setup>
 import { onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useCurrentUser } from 'vuefire';
 import { deletePhoto, getPhotoById } from '../services/photoService';
+import { startLoading, stopLoading } from '../composables/useLoading';
 
 const route = useRoute();
 const router = useRouter();
 const user = useCurrentUser();
 const photo = ref(null);
-const loading = ref(true);
+const loaded = ref(false);
 const error = ref('');
 
-// Busca a foto indicada na rota quando a view abre.
+// Busca a foto indicada na rota ao abrir a view.
 async function loadPhoto() {
-  loading.value = true;
+  loaded.value = false;
   error.value = '';
+  startLoading();
   try {
     photo.value = await getPhotoById(route.params.id);
   } catch (e) {
     error.value = e?.message || 'Falha ao carregar a foto.';
   } finally {
-    loading.value = false;
+    loaded.value = true;
+    stopLoading();
   }
 }
 
-// Exclui a foto e volta para a galeria.
+// Exclui a foto e retorna à galeria.
 async function handleDelete() {
   if (!photo.value) return;
 
@@ -43,16 +46,17 @@ onMounted(loadPhoto);
 
 <template>
   <section class='photo-view'>
-    <p v-if='loading' class='photo-status'>Carregando foto...</p>
-    <p v-else-if='error' class='error'>{{ error }}</p>
-    <p v-else-if='!photo' class='photo-status'>Foto não encontrada.</p>
+    <template v-if='loaded'>
+      <p v-if='error' class='error'>{{ error }}</p>
+      <p v-else-if='!photo' class='photo-status'>Foto não encontrada.</p>
 
-    <article v-else class='photo-detail'>
-      <img :src='photo.imageUrl' :alt='photo.title' />
-      <h2>{{ photo.title }}</h2>
-      <p v-if='photo.description'>{{ photo.description }}</p>
-      <button v-if='user' type='button' @click='handleDelete'>Excluir foto</button>
-    </article>
+      <article v-else class='photo-detail'>
+        <img :src='photo.imageUrl' :alt='photo.title' />
+        <h2>{{ photo.title }}</h2>
+        <p v-if='photo.description'>{{ photo.description }}</p>
+        <button v-if='user' type='button' @click='handleDelete'>Excluir foto</button>
+      </article>
+    </template>
   </section>
 </template>
 

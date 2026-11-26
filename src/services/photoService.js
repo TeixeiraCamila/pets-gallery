@@ -1,11 +1,10 @@
-// Criado para cuidar das fotos: envia a imagem e salva ou busca os dados no banco.
-// É usado pelo formulário de envio e pela galeria.
+// Envia imagens ao Cloudinary e lê ou grava metadados no Data Connect.
 import { firebaseApp } from '../firebase';
 import { getDataConnect, executeMutation, mutationRef, queryRef, executeQuery } from '@firebase/data-connect';
 
 const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_CLOUDINARY_CLOUD_NAME}/image/upload`;
 
-// Cria o cliente Data Connect usado pelas operações de foto.
+// Cria o cliente Data Connect das operações de foto.
 function getDataConnectClient() {
   return getDataConnect(firebaseApp, {
     location: 'southamerica-west1',
@@ -14,7 +13,7 @@ function getDataConnectClient() {
   });
 }
 
-// Envia o arquivo escolhido para o Cloudinary e devolve a URL da imagem.
+// Envia o arquivo ao Cloudinary e devolve a URL.
 export async function uploadPhotoToCloudinary(file) {
   const formData = new FormData();
   formData.append('file', file);
@@ -33,7 +32,7 @@ export async function uploadPhotoToCloudinary(file) {
   return data.secure_url;
 }
 
-// Salva os dados da foto no banco depois que o upload termina.
+// Grava os metadados depois do upload.
 export async function createPhoto({ imageUrl, title, description, createdAt }) {
   const dataConnect = getDataConnectClient();
 
@@ -48,7 +47,7 @@ export async function createPhoto({ imageUrl, title, description, createdAt }) {
   return result;
 }
 
-// Busca todas as fotos cadastradas para exibir na galeria.
+// Busca as fotos da galeria.
 export async function listPhotos() {
   const dataConnect = getDataConnectClient();
 
@@ -57,13 +56,13 @@ export async function listPhotos() {
   return result?.data?.photos ?? [];
 }
 
-// Busca uma foto pelo id na lista da galeria.
+// Localiza uma foto pelo id na lista.
 export async function getPhotoById(id) {
   const photos = await listPhotos();
   return photos.find((photo) => photo.id === id) ?? null;
 }
 
-// Exclui uma foto do banco quando o administrador está autenticado.
+// Exclui uma foto com a sessão do administrador.
 export async function deletePhoto(id) {
   const dataConnect = getDataConnectClient();
   const mutation = mutationRef(dataConnect, 'DeletePhoto', {

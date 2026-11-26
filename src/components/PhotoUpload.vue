@@ -1,4 +1,4 @@
-<!-- Criado para enviar a imagem e salvar os dados da nova foto. -->
+<!-- Cadastra fotos: envia a imagem e salva os metadados. -->
 <script setup>
 import { ref } from 'vue';
 import { createPhoto, uploadPhotoToCloudinary } from '../services/photoService';
@@ -12,12 +12,12 @@ const error = ref('');
 const loading = ref(false);
 const success = ref(false);
 
-// Guarda o arquivo escolhido pelo usuário.
+// Guarda o arquivo selecionado no formulário.
 function onFileChange(event) {
   file.value = event.target.files?.[0] ?? null;
 }
 
-// Envia a imagem e os dados do formulário, avisando sucesso ou erro.
+// Envia imagem e metadados; avisa sucesso ou erro.
 async function handleSubmit() {
   error.value = '';
   success.value = false;

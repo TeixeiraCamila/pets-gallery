@@ -1,8 +1,3 @@
-/* ============================================================
-   My Pets — Design System
-   Referência: docs/06-design-system.md
-   ============================================================ */
-
 /* Fontes — Gilroy (arquivos locais do projeto) */
 @font-face {
   font-family: "Gilroy";
@@ -22,24 +17,24 @@
 
 :root {
   /* Theme */
-  --ds-primary: #fff;
-  --ds-secondary: #0a0a0b;
+  --ds-primary: #f8f0e3;
+  --ds-secondary: #030e27;
 
   /* Dark grayscale */
-  --ds-dark-900: #0a0a0b;
-  --ds-dark-800: #1e1f1f;
-  --ds-dark-700: #2d2f2f;
-  --ds-dark-600: #373939;
-  --ds-dark-500: #505050;
-  --ds-dark-400: #5b5c5d;
+  --ds-dark-900: #030e27;
+  --ds-dark-800: #101c35;
+  --ds-dark-700: #1e2a42;
+  --ds-dark-600: #303b51;
+  --ds-dark-500: #566074;
+  --ds-dark-400: #7d8798;
 
   /* Light grayscale */
-  --ds-light-50: #ffffff;
-  --ds-light-100: #f0f0f0;
-  --ds-light-200: #e0e0e0;
-  --ds-light-300: #d1d1d1;
-  --ds-light-400: #c2c2c2;
-  --ds-light-500: #b2b2b2;
+  --ds-light-50: #f8f0e3;
+  --ds-light-100: #f2eadc;
+  --ds-light-200: #e8dfd0;
+  --ds-light-300: #d8cebd;
+  --ds-light-400: #c5baa8;
+  --ds-light-500: #a99e8d;
 
   /* Font family & weights */
   --ds-font-primary: "Gilroy", Arial, sans-serif;
@@ -73,7 +68,7 @@
   --ds-radius-lg: 8px;
 
   /* Border */
-  --ds-border-color: #d1d1d1;
+  --ds-border-color:var(--ds-primary);;
   --ds-border-width: 1px;
 }
 
@@ -88,6 +83,6 @@ body {
 
 /* Estilo de erro usado por mais de um componente. */
 .error {
-  color: #dc2626;
+  color: #c65b50;
   font-size: var(--ds-text-p2);
 }

@@ -1,26 +1,9 @@
-## Aplicar as Mudanças no Banco de Dados - edite schema.gql
+# Comandos do Data Connect
 
-```
-firebase dataconnect:sql:migrate
-```
+Edite `dataconnect/schema/schema.gql` e aplique as mudanças no banco.
 
-## Aplicar as alterações que você fez no seu arquivo schema.gql no banco de dados real,
-
-Verificar as alterações
-
-```
-  firebase dataconnect:sql:diff
-```
-
-Migrar o Banco de Dados:
-Atualize as tabelas do banco de dados Cloud SQL aplicando o novo esquema:
-
-```
-  firebase dataconnect:sql:migrate
-```
-
-Fazer o Deploy do Serviço:
-
-```
-  firebase deploy --only dataconnect
-```
+| Comando | Função |
+|---|---|
+| `firebase dataconnect:sql:diff` | Mostra as alterações pendentes no esquema |
+| `firebase dataconnect:sql:migrate` | Aplica o esquema novo no Cloud SQL |
+| `firebase deploy --only dataconnect` | Publica o conector e as operações |

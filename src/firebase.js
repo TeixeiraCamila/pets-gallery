@@ -1,4 +1,4 @@
-// Inicializa o Firebase e deixa o login pronto para ações futuras, como editar fotos.
+// Inicializa o Firebase e exporta a instância de autenticação.
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 
@@ -14,5 +14,5 @@ const firebaseConfig = {
 
 export const firebaseApp = initializeApp(firebaseConfig);
 
-// Disponível para operações futuras que exigem login (ex.: editar foto).
+// Auth usado no login do administrador.
 export const auth = getAuth(firebaseApp);

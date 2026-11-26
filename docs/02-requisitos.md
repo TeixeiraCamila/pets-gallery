@@ -1,56 +1,26 @@
-# ✅ Requisitos — Galeria de Fotos com Firebase
+# Requisitos
 
-> Requisitos funcionais e não funcionais do módulo de galeria.
+Requisitos funcionais e não funcionais da galeria do My Pets.
 
-## 1. Requisitos Funcionais
+## Funcionais
 
-### RF-01 — Autenticação
-- Permitir usuário cadastrar/login com **Email/Senha**
-- Manter sessão persistida (localStorage via Firebase Auth)
-- Encerrar sessão (logout)
+| ID | Requisito |
+|---|---|
+| RF-01 | Listar as fotos em `/` e preencher as vagas livres com cards brancos |
+| RF-02 | Abrir o formulário de envio em `/add` |
+| RF-03 | Enviar a imagem ao Cloudinary e salvar metadados no Data Connect |
+| RF-04 | Abrir o detalhe da foto em `/photos/:id` |
+| RF-05 | Autenticar o administrador em `/admin` com e-mail e senha |
+| RF-06 | Excluir uma foto no detalhe quando o administrador estiver logado |
+| RF-07 | Mostrar a tela de loading animada durante navegação e consultas |
 
-### RF-02 — Upload de fotos
-- Permitir seleção de imagem(s) do dispositivo
-- Fazer upload para o Firebase Storage
-- Salvar metadados no Firestore (storagePath, url, timestamps, dono)
+## Não funcionais
 
-### RF-03 — Exibição da galeria
-- Exibir grid responsivo com as fotos do usuário
-- Carregar em tempo real via snapshot do Firestore
-- Estados: loading e empty state
-
-### RF-04 — Visualização
-- Clique abre lightbox com a foto em tamanho grande
-
-
-### RF-05 — Exclusão
-- Excluir foto do Storage e do Firestore (somente o dono)
-
-### RF-06 — Filtros/Otimização (opcional)
-- Ordenar fotos por data de criação
-
-
-## 2. Requisitos Não Funcionais
-
-### RNF-01 — Performance
-- Lazy loading de imagens (`loading="lazy"` / IntersectionObserver)
-- Cache de imagens no cliente
-- Limitar quantidade de fotos por consulta, se necessário
-
-### RNF-02 — Segurança
-- Regras de segurança do Firestore: somente o dono autenticado pode ler/escrever
-- Regras de segurança do Storage: somente o dono autenticado pode ler/escrever
-
-### RNF-03 — Experiência
-- Feedback visual durante o upload (progresso)
-- Responsividade (mobile-first)
-- Acessibilidade: teclado, foco no lightbox, aria-labels
-
-### RNF-04 — Manutenção
-- Variáveis de ambiente para Firebase config (`.env`)
-- Build otimizado
-
----
-
-**Próximo documento:** [03 — Componentes](03-componentes.md)
-**Voltar ao índice:** `docs/README.md`
+| ID | Requisito |
+|---|---|
+| RNF-01 | Usar `loading="lazy"` nas imagens da galeria |
+| RNF-02 | Manter cards de 100px × 140px e layout responsivo |
+| RNF-03 | Traduzir erros do Firebase para português |
+| RNF-04 | Manter tokens de cor, tipografia e espaçamento em `src/style.css` |
+| RNF-05 | Proteger `DeletePhoto` com `@auth(level: USER)` |
+| RNF-06 | Guardar a configuração do Cloudinary em variáveis `VITE_*` |
