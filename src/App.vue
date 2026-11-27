@@ -26,7 +26,7 @@ const year = new Date().getFullYear();
     <footer class="gallery-footer">
       <p>© {{ year }} My Pets</p>
     </footer>
-    <LoadingView v-if="isLoading" />
+    <!-- <LoadingView v-if="isLoading" /> -->
   </main>
 </template>
 

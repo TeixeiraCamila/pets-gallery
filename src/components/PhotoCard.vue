@@ -9,11 +9,24 @@ const props = defineProps({
   },
 });
 
+const emit = defineEmits(["select"]);
+
 const imageLoaded = ref(false);
 const imageFailed = ref(false);
 
 // Verifica se o card tem imagem para mostrar.
 const hasPhoto = computed(() => Boolean(props.photo?.imageUrl));
+
+// Segura a navegação para a galeria animar a saída do card.
+function onSelect(event, navigate) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
+    navigate(event);
+    return;
+  }
+
+  event.preventDefault();
+  emit("select", { event, id: props.photo.id });
+}
 
 // Marca o carregamento da imagem para esconder o aviso.
 function onImageLoad() {
@@ -31,24 +44,30 @@ function onImageError() {
   <article class="photo-card">
     <div class="photo-card-image">
       <template v-if="hasPhoto">
-        <RouterLink class="photo-card-link" :to="`/photos/${photo.id}`">
-          <img
-            v-if="!imageFailed"
-            class="photo-card-img"
-            :src="photo.imageUrl"
-            :alt="photo.title"
-            loading="lazy"
-            width="300"
-            height="500"
-            @load="onImageLoad"
-            @error="onImageError"
-          />
-          <span v-if="!imageLoaded && !imageFailed" class="photo-card-status"
-            >Carregando imagem...</span
+        <RouterLink v-slot="{ href, navigate }" custom :to="`/photos/${photo.id}`">
+          <a
+            class="photo-card-link"
+            :href="href"
+            @click="onSelect($event, navigate)"
           >
-          <span v-else-if="imageFailed" class="photo-card-status"
-            >Imagem indisponível</span
-          >
+            <img
+              v-if="!imageFailed"
+              class="photo-card-img"
+              :src="photo.imageUrl"
+              :alt="photo.title"
+              loading="lazy"
+              width="300"
+              height="500"
+              @load="onImageLoad"
+              @error="onImageError"
+            />
+            <span v-if="!imageLoaded && !imageFailed" class="photo-card-status"
+              >Carregando imagem...</span
+            >
+            <span v-else-if="imageFailed" class="photo-card-status"
+              >Imagem indisponível</span
+            >
+          </a>
         </RouterLink>
       </template>
       <div v-else class="photo-card-placeholder" aria-hidden="true"></div>
@@ -164,6 +183,6 @@ function onImageError() {
 .photo-card-placeholder {
   width: 100%;
   height: 100%;
-  background: var(--ds-secondary);
+  background: var(--ds-dark-800);
 }
 </style>
