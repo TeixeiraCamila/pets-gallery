@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import AdminView from '../views/AdminView.vue';
 import AddPhotoView from '../views/AddPhotoView.vue';
 import GalleryView from '../views/GalleryView.vue';
+import NotFoundView from '../views/NotFoundView.vue';
 import PhotoView from '../views/PhotoView.vue';
 import { startLoading, stopLoading } from '../composables/useLoading';
 
@@ -13,6 +14,7 @@ const router = createRouter({
     { path: '/add', name: 'add-photo', component: AddPhotoView },
     { path: '/photos/:id', name: 'photo', component: PhotoView },
     { path: '/admin', name: 'admin', component: AdminView },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
   ],
 });
 

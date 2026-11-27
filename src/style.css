@@ -78,7 +78,7 @@ body {
   font-size: var(--ds-text-p1);
   font-weight: var(--ds-font-light);
   color: var(--ds-primary);
-  background-color: var(--ds-secondary);
+  
 }
 
 /* Estilo de erro usado por mais de um componente. */

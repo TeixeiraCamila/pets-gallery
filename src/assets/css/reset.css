@@ -25,7 +25,14 @@ body,
 #app {
   height: 100%;
 }
-
+#app {
+  padding: 1rem;
+  background-color: var(--ds-dark-800);
+}
+main {
+  background-color: var(--ds-secondary);
+  border-radius: var(--ds-radius-sm);
+}
 /* Body */
 body {
   line-height: 1.5;

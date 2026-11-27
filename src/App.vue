@@ -6,6 +6,7 @@ import LoadingView from "./components/LoadingView.vue";
 import { isLoading } from "./composables/useLoading";
 
 const user = useCurrentUser();
+const year = new Date().getFullYear();
 </script>
 
 <template>
@@ -13,16 +14,19 @@ const user = useCurrentUser();
     <header class="gallery--header">
       <h1>Pet's</h1>
       <nav class="header-nav">
-        <RouterLink class="btn-primary" to="/add">Adicionar foto</RouterLink>
+        <RouterLink to="/add">Adicione o seu</RouterLink>
         <template v-if="user">
-          <RouterLink class="btn-primary" to="/">Galeria</RouterLink>
-          <RouterLink class="btn-primary" to="/admin">Admin</RouterLink>
+          <RouterLink to="/">Galeria</RouterLink>
+          <RouterLink to="/admin">Admin</RouterLink>
         </template>
       </nav>
     </header>
 
     <RouterView />
-    <LoadingView v-if='isLoading' />
+    <footer class="gallery-footer">
+      <p>© {{ year }} My Pets</p>
+    </footer>
+    <LoadingView v-if="isLoading" />
   </main>
 </template>
 
@@ -81,8 +85,21 @@ const user = useCurrentUser();
 .header-nav {
   position: absolute;
   top: var(--ds-spacing-md);
-  right: var(--ds-spacing-md);
+  right: var(--ds-spacing-lg);
   display: flex;
   gap: var(--ds-spacing-sm);
+}
+
+.header-nav a {
+  color: var(--ds-primary);
+  text-decoration: none;
+}
+.gallery-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 0 var(--ds-spacing-lg) var(--ds-spacing-md);
+  color: var(--ds-dark-400);
+  font-size: var(--ds-text-p3);
+  text-align: center;
 }
 </style>

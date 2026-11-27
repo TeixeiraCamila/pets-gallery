@@ -51,9 +51,9 @@ async function handleSubmit() {
 
 <template>
   <form class='photo-upload' @submit.prevent='handleSubmit'>
-    <h2>Adicionar foto</h2>
+    <h2>Meu pet</h2>
     <input type='file' accept='image/*' @change='onFileChange' required />
-    <input v-model='title' type='text' placeholder='Título' required />
+    <input v-model='title' type='text' placeholder='Nome' required />
     <textarea v-model='description' placeholder='Descrição (opcional)'></textarea>
     <p v-if='error' class='error'>{{ error }}</p>
     <p v-if='success'>Foto cadastrada com sucesso!</p>
@@ -67,7 +67,7 @@ async function handleSubmit() {
   flex-direction: column;
   gap: var(--ds-spacing-md);
   width: 100%;
-  max-width: 360px;
+  max-width: 450px;
   padding: var(--ds-spacing-lg);
   border: var(--ds-border-width) solid var(--ds-border-color);
   border-radius: var(--ds-radius-md);

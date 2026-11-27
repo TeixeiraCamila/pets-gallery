@@ -9,7 +9,7 @@ const CARD_HEIGHT = 140;
 
 const photos = ref([]);
 const error = ref("");
-const galleryElement = ref(null);
+const gridElement = ref(null);
 const capacity = ref(0);
 let resizeObserver = null;
 
@@ -21,10 +21,16 @@ const placeholderCount = computed(() =>
 // Junta fotos e vagas livres em uma lista e embaralha.
 const cards = computed(() => {
   const photoCards = photos.value.map((photo) => ({ id: photo.id, photo }));
-  const blankCards = Array.from({ length: placeholderCount.value }, (_, index) => ({
-    id: `placeholder-${index}`,
-    photo: null,
-  }));
+
+  if (photoCards.length >= capacity.value) return shuffleCards(photoCards);
+
+  const blankCards = Array.from(
+    { length: placeholderCount.value },
+    (_, index) => ({
+      id: `placeholder-${index}`,
+      photo: null,
+    }),
+  );
 
   return shuffleCards([...photoCards, ...blankCards]);
 });
@@ -41,21 +47,26 @@ function shuffleCards(array) {
   return shuffled;
 }
 
-// Calcula a capacidade da galeria em largura e altura.
+// Calcula quantos cards cabem na área livre da grade.
 function updateCapacity() {
-  const element = galleryElement.value;
-  if (!element) return;
+  const grid = gridElement.value;
+  if (!grid) return;
 
-  const gap = parseFloat(getComputedStyle(element).rowGap) || 16;
-  const columns = Math.max(
-    1,
-    Math.floor((element.clientWidth + gap) / (CARD_WIDTH + gap)),
-  );
-  const rows = Math.max(
-    1,
-    Math.floor((element.clientHeight + gap) / (CARD_HEIGHT + gap)),
-  );
-  capacity.value = columns * rows;
+  const styles = getComputedStyle(grid);
+  const columnGap = parseFloat(styles.columnGap);
+  const rowGap = parseFloat(styles.rowGap);
+  const gapX = Number.isNaN(columnGap) ? 16 : columnGap;
+  const gapY = Number.isNaN(rowGap) ? 16 : rowGap;
+  const { clientWidth: width, clientHeight: height } = grid;
+
+  if (width <= 0 || height <= 0) {
+    capacity.value = 0;
+    return;
+  }
+
+  const columns = Math.floor((width + gapX) / (CARD_WIDTH + gapX));
+  const rows = Math.floor((height + gapY) / (CARD_HEIGHT + gapY));
+  capacity.value = Math.max(0, columns) * Math.max(0, rows);
 }
 
 // Busca as fotos no Data Connect ao abrir a galeria.
@@ -78,16 +89,16 @@ onMounted(() => {
   loadPhotos();
   updateCapacity();
   resizeObserver = new ResizeObserver(updateCapacity);
-  if (galleryElement.value) resizeObserver.observe(galleryElement.value);
+  if (gridElement.value) resizeObserver.observe(gridElement.value);
 });
 
 onBeforeUnmount(() => resizeObserver?.disconnect());
 </script>
 
 <template>
-  <section ref="galleryElement" class="gallery">
+  <section class="gallery">
     <p v-if="error" class="error">{{ error }}</p>
-    <div v-else class="gallery-grid">
+    <div v-else ref="gridElement" class="gallery-grid">
       <PhotoCard v-for="card in cards" :key="card.id" :photo="card.photo" />
     </div>
   </section>
@@ -100,7 +111,7 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 0 var(--ds-spacing-lg);;
+  padding: 0 var(--ds-spacing-lg);
   gap: var(--ds-spacing-md);
 }
 
@@ -109,9 +120,9 @@ onBeforeUnmount(() => resizeObserver?.disconnect());
   flex: 1;
   display: flex;
   flex-wrap: wrap;
-  align-content: flex-start;
-  justify-content: center;
+  align-content: center;
+  justify-content: space-between;
   gap: var(--ds-spacing-md);
-  /* overflow: auto; */
+  overflow-y: auto;
 }
 </style>
